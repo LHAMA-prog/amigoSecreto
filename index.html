@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Amigo secreto da família</title>
+<meta name="claude:search" content="Amigo secreto já sorteado para a família. Cada participante abre o link, digita o próprio nome e vê quem tirou; ao reabrir, vê só o próprio resultado. Visual festivo em vermelho, verde e dourado, como um app de amigo oculto ou secret santa.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff8ee,#14100e);--ink:light-dark(#2a1a14,#fbeee0);--red:#b3122e;--pine:light-dark(#1f4d3a,#5fae86);--gold:#f2b632;--card:light-dark(#ffffff,#221a17);--line:light-dark(#ecdcc8,#3a2c26);--mute:light-dark(#7a6252,#bba593)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Baloo 2",Nunito,sans-serif;line-height:1.05;margin:0}
+button,input,select{font:inherit;font-size:16px}
+button{cursor:pointer;border:0;border-radius:14px;min-height:44px;padding:0 18px;font-weight:800}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.wrap{max-width:760px;margin:0 auto;padding:0 18px}
+.hide{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--red);color:#fff8ee;position:relative;overflow:hidden}
+header .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:center;padding-block:28px 34px}
+header h1{font-size:clamp(34px,7vw,52px)}
+header p{margin:8px 0 0;font-size:17px;opacity:.92;max-width:34ch}
+header svg{width:clamp(96px,22vw,150px);height:auto}
+.snow{position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(#fff 1.4px,transparent 1.6px),radial-gradient(#fff 1px,transparent 1.2px);background-size:46px 46px,29px 29px;background-position:0 0,13px 17px;opacity:.18}
+</style>
+<header>
+  <div class="snow"></div>
+  <div class="wrap">
+    <div>
+      <h1 id="hTitle">Amigo secreto da família</h1>
+      <p id="hSub">Digite seu nome e descubra quem você tirou.</p>
+    </div>
+    <svg viewBox="0 0 120 120" aria-hidden="true">
+      <rect x="14" y="48" width="92" height="64" rx="8" fill="#1f4d3a"/>
+      <rect x="8" y="34" width="104" height="22" rx="6" fill="#2b6a50"/>
+      <rect x="52" y="34" width="16" height="78" fill="#f2b632"/>
+      <path d="M60 34c-14-22-38-20-34-6 3 10 22 8 34 6z" fill="#f2b632"/>
+      <path d="M60 34c14-22 38-20 34-6-3 10-22 8-34 6z" fill="#e3a21f"/>
+      <circle cx="60" cy="34" r="6" fill="#ffd35c"/>
+    </svg>
+  </div>
+</header>
+
+<style>
+main{padding:22px 0 60px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;margin-bottom:18px}
+.card h2{font-size:26px;color:var(--pine);margin-bottom:12px}
+label{display:block;font-weight:800;font-size:14px;margin:0 0 6px}
+input,select{width:100%;min-height:46px;border:2px solid var(--line);border-radius:12px;padding:0 12px;background:var(--bg);color:var(--ink)}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.row>*{flex:1 1 160px}
+.add{display:flex;gap:8px}
+.add input{flex:1}
+.pri{background:var(--red);color:#fff}
+.sec{background:var(--pine);color:#fff}
+.gh{background:transparent;color:var(--ink);border:2px solid var(--line)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chip{display:inline-flex;align-items:center;gap:4px;background:var(--bg);border:2px solid var(--line);border-radius:999px;padding:2px 4px 2px 14px;font-weight:700}
+.chip button{min-height:36px;width:36px;padding:0;background:transparent;color:var(--mute);font-size:20px;border-radius:50%}
+.count{display:flex;align-items:baseline;gap:8px;margin-top:14px;color:var(--mute)}
+.count b{font:800 34px/1 "Baloo 2",sans-serif;color:var(--red)}
+.note{font-size:14px;color:var(--mute);margin:8px 0 0}
+.err{color:var(--red);font-weight:800;margin:10px 0 0}
+.big{width:100%;min-height:58px;font-size:20px;font-family:"Baloo 2",sans-serif;margin-top:4px}
+details summary{cursor:pointer;font-weight:800;min-height:44px;display:flex;align-items:center;color:var(--pine)}
+</style>
+<main class="wrap">
+
+<section id="vSetup" class="hide">
+  <div class="card">
+    <h2>Quem vai participar</h2>
+    <form class="add" id="addForm">
+      <input id="fPerson" placeholder="Nome da pessoa" autocomplete="off" aria-label="Nome da pessoa">
+      <button class="sec" type="submit">Adicionar</button>
+    </form>
+    <p class="note">Dá pra colar vários nomes de uma vez, separados por vírgula ou um por linha.</p>
+    <div class="count"><b id="nCount">0</b><span id="nLabel">pessoas</span></div>
+    <div class="chips" id="chips"></div>
+    <p class="note" id="sampleNote">Os nomes acima são só de exemplo: apague e coloque os da sua família.</p>
+  </div>
+
+  <button class="pri big" id="draw" type="button">Sortear</button>
+  <p class="err" id="drawErr" role="alert"></p>
+</section>
+
+<style>
+.res h2{color:var(--red)}
+.linkbox{background:var(--bg);border:2px dashed var(--line);border-radius:12px;padding:10px 12px;font-size:13px;word-break:break-all;max-height:70px;overflow:auto;color:var(--mute)}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.btns>*{flex:1 1 150px}
+a.wa{display:inline-flex;align-items:center;justify-content:center;min-height:44px;border-radius:14px;background:#1f8a4c;color:#fff;font-weight:800;text-decoration:none;padding:0 18px}
+.plist{list-style:none;margin:0;padding:0}
+.plist li{display:flex;align-items:center;gap:8px;padding:8px 0;border-top:1px solid var(--line);flex-wrap:wrap}
+.plist li span{flex:1 1 120px;font-weight:800}
+.plist li button,.plist li a{min-height:40px;font-size:14px;padding:0 12px}
+.warn{background:light-dark(#fff1c9,#3a2e12);border-radius:12px;padding:10px 14px;font-size:15px;margin:0 0 12px}
+</style>
+<section id="vResult" class="hide res">
+  <div class="card">
+    <h2>Sorteio feito!</h2>
+    <p class="warn">Não abra o link enquanto alguém estiver olhando a sua tela. Ninguém, nem você, vê o resultado completo.</p>
+    <h3 style="font-size:21px;margin-bottom:6px">Link para o grupo</h3>
+    <p class="note" style="margin:0 0 8px">Cada um abre, digita o próprio nome e vê quem tirou. Se abrir de novo no mesmo celular, aparece direto o resultado dela. Funciona na confiança: quem abrir o nome de outra pessoa estraga a surpresa.</p>
+    <div class="linkbox" id="gLink"></div>
+    <div class="btns">
+      <button class="sec" id="gCopy" type="button">Copiar mensagem</button>
+      <a class="wa" id="gWa" target="_blank" rel="noopener">Mandar no WhatsApp</a>
+    </div>
+  </div>
+  <div class="card">
+    <h3 style="font-size:21px;margin-bottom:6px">Ou: um link para cada pessoa</h3>
+    <p class="note" style="margin:0 0 8px">Mais seguro: cada link só mostra o amigo daquela pessoa. Mande no privado de cada um.</p>
+    <ul class="plist" id="pList"></ul>
+  </div>
+  <div class="btns">
+    <button class="gh" id="back" type="button">Editar participantes</button>
+    <button class="pri" id="redraw" type="button">Sortear de novo</button>
+  </div>
+  <p class="note">Se sortear de novo, os links antigos continuam mostrando o sorteio antigo. Mande só os novos.</p>
+  <details style="margin-top:14px">
+    <summary>Link da página</summary>
+    <p class="note" style="margin-top:0">Os links usam este endereço. Se você compartilhar a página por outro link, cole ele aqui.</p>
+    <input id="fBase" aria-label="Link da página">
+  </details>
+</section>
+
+<style>
+.who{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}
+.who button{background:var(--card);color:var(--ink);border:2px solid var(--line);min-height:56px;font-size:17px;text-align:center}
+.who button[disabled]{opacity:.4;cursor:default}
+.info{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}
+.info div{flex:1 1 140px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 16px}
+.info small{display:block;color:var(--mute);font-weight:700;font-size:13px}
+.info b{font:800 22px/1.2 "Baloo 2",sans-serif;color:var(--pine)}
+.reveal{text-align:center;padding:8px 0}
+.gift{width:min(240px,62vw);cursor:pointer;background:none;border:0;padding:0;min-height:0}
+.gift svg{width:100%;height:auto;display:block}
+.lid{transform-origin:60px 40px;transition:transform .7s cubic-bezier(.3,1.6,.5,1)}
+.open .lid{transform:translateY(-34px) rotate(-14deg)}
+.hint{font-weight:800;color:var(--mute);margin:10px 0 0}
+.name{font:800 clamp(40px,11vw,64px)/1 "Baloo 2",sans-serif;color:var(--red);margin:14px 0 6px;opacity:0;transform:scale(.6);transition:all .5s .25s}
+.open .name{opacity:1;transform:none}
+.small{color:var(--mute);margin:0}
+</style>
+<section id="vGroup" class="hide">
+  <div class="info" id="gInfo"></div>
+  <form id="gPick" class="card">
+    <h2 style="font-size:30px;margin-bottom:12px">Qual é o seu nome?</h2>
+    <div class="add">
+      <input id="gName" placeholder="Digite seu nome" autocomplete="off" aria-label="Seu nome">
+      <button class="pri" type="submit">Ver</button>
+    </div>
+    <p class="err" id="gErr" role="alert"></p>
+    <p class="note">Digite do jeito que está na lista do sorteio. Depois de confirmar, este celular fica guardado com o seu nome.</p>
+  </form>
+  <div id="gConfirm" class="hide card" style="text-align:center">
+    <h2 style="font-size:28px;margin-bottom:6px">Você é <span id="cName"></span>?</h2>
+    <p class="small" style="margin-bottom:14px">Este aparelho vai ficar marcado com esse nome.</p>
+    <div class="btns"><button class="gh" id="cNo" type="button">Não, voltar</button><button class="pri" id="cYes" type="button">Sim, sou eu</button></div>
+  </div>
+  <div id="gReveal" class="hide"></div>
+</section>
+
+<section id="vBad" class="hide card">
+  <h2>Esse link não abriu</h2>
+  <p>Pode ter sido cortado ao copiar. Peça o link de novo pra quem organizou o sorteio.</p>
+</section>
+
+</main>
+
+<template id="tReveal">
+  <div class="reveal">
+    <p class="small" data-hi></p>
+    <button class="gift" type="button" aria-label="Abrir presente">
+      <svg viewBox="0 0 120 128" aria-hidden="true">
+        <rect x="16" y="54" width="88" height="70" rx="8" fill="#b3122e"/>
+        <rect x="53" y="54" width="14" height="70" fill="#f2b632"/>
+        <g class="lid">
+          <rect x="8" y="38" width="104" height="22" rx="6" fill="#d11f3d"/>
+          <rect x="53" y="38" width="14" height="22" fill="#f2b632"/>
+          <path d="M60 38c-14-22-38-20-34-6 3 10 22 8 34 6z" fill="#f2b632"/>
+          <path d="M60 38c14-22 38-20 34-6-3 10-22 8-34 6z" fill="#e3a21f"/>
+        </g>
+      </svg>
+    </button>
+    <p class="hint">Toque no presente pra abrir</p>
+    <p class="name" data-name></p>
+    <p class="small" data-after></p>
+    <div class="btns" style="max-width:360px;margin:18px auto 0"><button class="gh" type="button" data-hide>Esconder</button></div>
+  </div>
+</template>
+
+<script>
+{
+const BASE = "https://claude.ai/artifact/Y4xncCuRap9pMDvgynCi6x";
+const $ = id => document.getElementById(id);
+const store = {get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+
+// ---------- codificação do link (embaralha pra não dar pra ler o nome no link) ----------
+const enc = obj => {
+  const b = new TextEncoder().encode(JSON.stringify(obj));
+  const s = Math.floor(Math.random()*256);
+  let h = s.toString(16).padStart(2,'0');
+  b.forEach((x,i)=>{h += (x ^ ((s + i*73 + 41) & 255)).toString(16).padStart(2,'0')});
+  return h;
+};
+const dec = h => {
+  if(!/^[0-9a-f]+$/.test(h) || h.length%2) return null;
+  const s = parseInt(h.slice(0,2),16), out = [];
+  for(let i=2,j=0;i<h.length;i+=2,j++) out.push(parseInt(h.slice(i,i+2),16) ^ ((s + j*73 + 41) & 255));
+  try{return JSON.parse(new TextDecoder().decode(new Uint8Array(out)))}catch(e){return null}
+};
+
+// ---------- organizador ----------
+const SAMPLE = ["Vó Lourdes","Vô Antônio","Tia Cida","Tio Marcos","Mãe","Pai","Bia","Rafa","Júlia","Pedro","Tia Rosa","Dudu"];
+let st = store.get('as_setup') || {name:"Amigo secreto da família",date:"",val:"",people:SAMPLE.slice(),ex:[],sample:true};
+st.ex=[]; st.name='Amigo secreto da família'; st.date=''; st.val='';
+let last = null;
+const save = () => store.set('as_setup', st);
+
+const esc = s => String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+function renderSetup(){
+  $('vSetup').classList.remove('hide');
+  const n = st.people.length;
+  $('nCount').textContent = n;
+  $('nLabel').textContent = n===1 ? 'pessoa' : 'pessoas';
+  $('chips').innerHTML = st.people.map((p,i)=>`<span class="chip">${esc(p)}<button type="button" data-rm="${i}" aria-label="Tirar ${esc(p)}">×</button></span>`).join('');
+  $('sampleNote').classList.toggle('hide', !st.sample);
+}
+
+$('addForm').addEventListener('submit', e=>{
+  e.preventDefault();
+  const raw = $('fPerson').value.split(/[,\n;]+/).map(s=>s.trim()).filter(Boolean);
+  if(!raw.length) return;
+  if(st.sample){st.people=[];st.ex=[];st.sample=false}
+  raw.forEach(p=>{ if(!st.people.some(x=>x.toLowerCase()===p.toLowerCase())) st.people.push(p.slice(0,40)) });
+  $('fPerson').value=''; $('drawErr').textContent='';
+  save(); renderSetup(); $('fPerson').focus();
+});
+$('fPerson').addEventListener('paste', e=>{
+  const t = (e.clipboardData||{}).getData ? e.clipboardData.getData('text') : '';
+  if(/[\n,;]/.test(t)){ e.preventDefault(); $('fPerson').value = t; $('addForm').requestSubmit(); }
+});
+$('chips').addEventListener('click', e=>{
+  const b = e.target.closest('[data-rm]'); if(!b) return;
+  st.people.splice(+b.dataset.rm,1); st.sample=false; save(); renderSetup();
+});
+function solve(people, ex){
+  const n = people.length;
+  const bad = (i,j) => i===j || ex.some(([a,b])=>(a===people[i]&&b===people[j])||(b===people[i]&&a===people[j]));
+  const idx = [...Array(n).keys()];
+  for(let t=0;t<20000;t++){
+    const p = idx.slice();
+    for(let i=n-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[p[i],p[j]]=[p[j],p[i]]}
+    if(p.every((v,i)=>!bad(i,v))) return p;
+  }
+  return null;
+}
+
+const base = () => ($('fBase').value.trim() || BASE || '').split('#')[0];
+const linkFor = code => base() + '#' + code;
+
+async function copy(text, btn){
+  const old = btn.textContent;
+  try{ await navigator.clipboard.writeText(text); btn.textContent='Copiado!'; }
+  catch(e){ prompt2(text); }
+  setTimeout(()=>btn.textContent=old,1600);
+}
+function prompt2(text){
+  const ta = document.createElement('textarea'); ta.value=text; ta.style.cssText='width:100%;min-height:120px;margin-top:10px;font-size:14px';
+  $('vResult').prepend(ta); ta.select();
+}
+
+function doDraw(){
+  $('drawErr').textContent='';
+  if(st.people.length<3){ $('drawErr').textContent='Coloque pelo menos 3 pessoas.'; return; }
+  const p = solve(st.people, st.ex);
+  if(!p){ $('drawErr').textContent='Não deu pra sortear. Tente de novo.'; return; }
+  last = {t:st.name.trim()||'Amigo secreto', d:st.date.trim(), v:st.val.trim(), n:st.people.slice(), p, id:Math.random().toString(36).slice(2,8)};
+  showResult();
+}
+
+function showResult(){
+  if(!$('fBase').value) $('fBase').value = BASE;
+  const gl = linkFor('g'+enc(last));
+  $('gLink').textContent = gl;
+  const gMsg = `🎄 *${last.t}* 🎄\n\nAbra o link, digite o SEU nome e veja quem você tirou (não vale espiar o dos outros!):\n${gl}`;
+  $('gCopy').onclick = e => copy(gMsg, e.currentTarget);
+  $('gWa').href = 'https://wa.me/?text=' + encodeURIComponent(gMsg);
+  $('pList').innerHTML = last.n.map((name,i)=>`<li><span>${esc(name)}</span><button class="gh" type="button" data-c="${i}">Copiar</button><a class="wa" target="_blank" rel="noopener" data-w="${i}">WhatsApp</a></li>`).join('');
+  last.n.forEach((name,i)=>{
+    const l = linkFor('p'+enc({t:last.t,d:last.d,v:last.v,g:name,r:last.n[last.p[i]]}));
+    const m = `🎄 Oi, ${name}! Esse é o seu link do *${last.t}*. Só abra quando estiver sozinho(a):\n${l}`;
+    $('pList').querySelector(`[data-c="${i}"]`).onclick = e => copy(m, e.currentTarget);
+    $('pList').querySelector(`[data-w="${i}"]`).href = 'https://wa.me/?text=' + encodeURIComponent(m);
+  });
+  $('vSetup').classList.add('hide'); $('vResult').classList.remove('hide');
+  scrollTo(0,0);
+}
+
+$('draw').addEventListener('click', doDraw);
+$('redraw').addEventListener('click', ()=>{ doDraw(); });
+$('back').addEventListener('click', ()=>{ $('vResult').classList.add('hide'); $('vSetup').classList.remove('hide'); });
+$('fBase').addEventListener('change', ()=>{ if(last) showResult(); });
+
+// ---------- participante ----------
+function infoBox(o){
+  $('hTitle').textContent = o.t;
+  $('hSub').textContent = 'Seu sorteio já foi feito. Shhh! 🤫';
+  const items = [o.d && ['Quando',o.d], o.v && ['Valor sugerido',o.v]].filter(Boolean);
+  $('gInfo').innerHTML = items.map(([a,b])=>`<div><small>${a}</small><b>${esc(b)}</b></div>`).join('');
+}
+
+function reveal(target, giver, recv, onHide, opened){
+  const node = $('tReveal').content.cloneNode(true);
+  const box = node.querySelector('.reveal');
+  node.querySelector('[data-hi]').textContent = `Oi, ${giver}! Você tirou…`;
+  node.querySelector('[data-name]').textContent = recv;
+  const gift = node.querySelector('.gift');
+  gift.addEventListener('click', ()=>{
+    box.classList.add('open');
+    box.querySelector('.hint').classList.add('hide');
+    box.querySelector('[data-after]').textContent = 'Guarde segredo até o dia da troca!';
+  });
+  const hideBtn = node.querySelector('[data-hide]');
+  if(onHide) hideBtn.addEventListener('click', ()=>{ box.classList.remove('open'); box.querySelector('.hint').classList.remove('hide'); box.querySelector('[data-after]').textContent=''; onHide(); });
+  else hideBtn.parentNode.remove();
+  if(opened){
+    box.classList.add('open'); box.querySelector('.hint').classList.add('hide');
+    node.querySelector('[data-hi]').textContent = `${giver}, você tirou:`;
+    box.querySelector('[data-after]').textContent = 'Guarde segredo até o dia da troca!';
+  }
+  target.innerHTML=''; target.append(node);
+}
+
+const norm = s => String(s).normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/\s+/g,' ').trim();
+
+function groupView(o){
+  infoBox(o);
+  $('vSetup').classList.add('hide'); $('vGroup').classList.remove('hide');
+  const key = 'as_me_'+o.id;
+  const mine = store.get(key);
+  if(typeof mine==='number' && o.n[mine]!==undefined) return showMine(mine, true);
+  let pick = null;
+  $('gPick').addEventListener('submit', e=>{
+    e.preventDefault();
+    const q = norm($('gName').value);
+    $('gErr').textContent='';
+    if(!q) return;
+    let hits = o.n.map((n,i)=>i).filter(i=>norm(o.n[i])===q);
+    if(!hits.length) hits = o.n.map((n,i)=>i).filter(i=>norm(o.n[i]).split(' ').includes(q) || (q.length>=4 && norm(o.n[i]).includes(q)));
+    if(hits.length!==1){ $('gErr').textContent = hits.length ? 'Tem mais de uma pessoa com esse nome. Digite o nome completo, do jeito que está na lista.' : 'Não achei esse nome no sorteio. Confira como o organizador escreveu.'; return; }
+    pick = hits[0];
+    $('cName').textContent = o.n[pick];
+    $('gPick').classList.add('hide'); $('gConfirm').classList.remove('hide');
+  });
+  $('cNo').addEventListener('click', ()=>{ $('gConfirm').classList.add('hide'); $('gPick').classList.remove('hide'); $('gName').focus(); });
+  $('cYes').addEventListener('click', ()=>{ store.set(key,pick); showMine(pick, false); });
+  function showMine(i, opened){
+    $('gConfirm').classList.add('hide'); $('gPick').classList.add('hide'); $('gReveal').classList.remove('hide');
+    reveal($('gReveal'), o.n[i], o.n[o.p[i]], null, opened);
+  }
+}
+
+function personalView(o, code){
+  infoBox(o);
+  $('vSetup').classList.add('hide'); $('vGroup').classList.remove('hide');
+  $('gPick').classList.add('hide'); $('gReveal').classList.remove('hide');
+  const key = 'as_open_'+code.slice(0,24);
+  const seen = store.get(key);
+  reveal($('gReveal'), o.g, o.r, null, !!seen);
+  if(!seen) $('gReveal').querySelector('.gift').addEventListener('click', ()=>store.set(key,1));
+}
+
+const DRAW = "fe5c52cd2071b69c4b06df6e6ae0b9461cd27426b2bf454dd09e2552774f05d4dc6bb2bd005196df6aadae035091de69acb90253e9d90dfeb77c4a9dd80ff9b67706de9860a7f64ea5068a26e3bc3e498cb125e5bb6b018fda1dc6b87610c39b1cabf2550dde8659e3bc3a4d88b05df7a2764285d07ef2a8642cc79f18afee503ad2914be6a4367184bd57e5b87a3bcacc1ba287732fcc8c5a16a933078fce455cfd4b608edb1849ea377490da1f4fe9397b96c50357f62163c2c41313a72e6fbcd1531cfa6d63a4df0d05";
+function route(){
+  const h = location.hash.slice(1);
+  if(!h || h==="g"+DRAW){ const d=dec(DRAW); if(d) return groupView(d); }
+  if(h==="organizar"){ renderSetup(); return; }
+  const o = dec(h.slice(1));
+  if(h[0]==='g' && o && o.n && o.p) return groupView(o);
+  if(h[0]==='p' && o && o.g) return personalView(o, h);
+  $('vSetup').classList.add('hide'); $('vBad').classList.remove('hide');
+}
+route();
+addEventListener('hashchange', ()=>location.reload());
+}
+</script>
+</body>
+</html>
