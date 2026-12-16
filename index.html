@@ -349,15 +349,16 @@ function groupView(o){
   $('vSetup').classList.add('hide'); $('vGroup').classList.remove('hide');
   const key = 'as_me_'+o.id;
   const mine = store.get(key);
-  if(typeof mine==='number' && o.n[mine]!==undefined) return showMine(mine, true);
+  if(typeof mine==='number' && o.n[mine]!==undefined && !(o.x||[]).includes(mine)) return showMine(mine, true);
   let pick = null;
   $('gPick').addEventListener('submit', e=>{
     e.preventDefault();
     const q = norm($('gName').value);
     $('gErr').textContent='';
     if(!q) return;
-    let hits = o.n.map((n,i)=>i).filter(i=>norm(o.n[i])===q);
-    if(!hits.length) hits = o.n.map((n,i)=>i).filter(i=>norm(o.n[i]).split(' ').includes(q) || (q.length>=4 && norm(o.n[i]).includes(q)));
+    const live = o.n.map((n,i)=>i).filter(i=>!(o.x||[]).includes(i));
+    let hits = live.filter(i=>norm(o.n[i])===q);
+    if(!hits.length) hits = live.filter(i=>norm(o.n[i]).split(' ').includes(q) || (q.length>=4 && norm(o.n[i]).includes(q)));
     if(hits.length!==1){ $('gErr').textContent = hits.length ? 'Tem mais de uma pessoa com esse nome. Digite o nome completo, do jeito que está na lista.' : 'Não achei esse nome no sorteio. Confira como o organizador escreveu.'; return; }
     pick = hits[0];
     $('cName').textContent = o.n[pick];
@@ -381,7 +382,7 @@ function personalView(o, code){
   if(!seen) $('gReveal').querySelector('.gift').addEventListener('click', ()=>store.set(key,1));
 }
 
-const DRAW = "fe5c52cd2071b69c4b06df6e6ae0b9461cd27426b2bf454dd09e2552774f05d4dc6bb2bd005196df6aadae035091de69acb90253e9d90dfeb77c4a9dd80ff9b67706de9860a7f64ea5068a26e3bc3e498cb125e5bb6b018fda1dc6b87610c39b1cabf2550dde8659e3bc3a4d88b05df7a2764285d07ef2a8642cc79f18afee503ad2914be6a4367184bd57e5b87a3bcacc1ba287732fcc8c5a16a933078fce455cfd4b608edb1849ea377490da1f4fe9397b96c50357f62163c2c41313a72e6fbcd1531cfa6d63a4df0d05";
+const DRAW = "76e4ca4558f92e14f38e5716e27831fe944a0cae2a37fdc54816adcafff78d4c54932a35b8d90e57922526bbd80956912421badb7151f5762ff4c20550f7712effbe4610982f6ec61d8e02de6b24b6f10429dd6d23e3b90742954e20fea84b0394d36addb5561ed19b34b2f50028d58f2aeefa0d48f68a20fca44f0790d766c8b26a09c39e2caef93c35df9d30e2b3724483da0feba77404c29e21ab8f3746ddd405d3e8365380c40eabe8355687c711b1e32e4d9bdf0ea9fb4a4c8b9b5fa6f73469cb9402e5fb2c6785dc1bfae92e0692b245";
 function route(){
   const h = location.hash.slice(1);
   if(!h || h==="g"+DRAW){ const d=dec(DRAW); if(d) return groupView(d); }
